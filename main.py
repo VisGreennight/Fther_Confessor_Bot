@@ -21,7 +21,7 @@ dest_chan = int(config.get("bot", "dest_chan"))
 review_rep_resp = "As a reply to this message send me the final confession to be posted."
 
 bot = Client(
-    session_name="confessionmvbot",
+    name="confessionmvbot",
     workers=200,
     workdir="working_dir",
     bot_token=token,
