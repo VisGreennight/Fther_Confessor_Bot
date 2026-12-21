@@ -21,13 +21,12 @@ dest_chan = int(config.get("bot", "dest_chan"))
 review_rep_resp = "As a reply to this message send me the final confession to be posted."
 
 bot = Client(
-    name="confessionmvbot",
-    workers=200,
-    workdir="working_dir",
-    bot_token=token,
-    config_file=configuration_file
+    name="confession_bot",
+    api_id=config.getint("pyrogram", "api_id"),
+    api_hash=config.get("pyrogram", "api_hash"),
+    bot_token=config.get("bot", "token"),
+    workdir="working_dir"
 )
-
 
 @bot.on_message(~filters.chat(admin_group) & ~filters.command("start") & filters.private)
 async def new_confessions_handler(_, m: Message):
